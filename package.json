@@ -1,0 +1,20 @@
+{
+  "name": "yosr-admin",
+  "version": "1.0.0",
+  "description": "لوحة إدارة منصة يُسَر — واجهة خلفية للتحكم بالمؤسسات والمستفيدين والحالات",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.0.2",
+    "pg": "^8.12.0"
+  }
+}

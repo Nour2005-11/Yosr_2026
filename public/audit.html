@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سجل التدقيق — لوحة يُسَر</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/dashboard.html"><img src="/assets/yosr_logo_white.png" alt="يُسَر"></a>
+    <div class="nav-label">الإدارة</div>
+    <a class="nav-item " href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg> لوحة المعلومات</a>
+    <a class="nav-item " href="/organizations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/></svg> المؤسسات <span class="count" id="navPending" hidden></span></a>
+    <a class="nav-item " href="/beneficiaries.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6M17.5 20a5.5 5.5 0 0 0-2-4.3"/></svg> المستفيدون</a>
+    <div class="nav-label">النظام</div>
+    <a class="nav-item " href="/users.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 17a4.8 4.8 0 0 1 9 0"/></svg> المستخدمون والأدوار</a>
+    <a class="nav-item active" href="/audit.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h11l4 4v14H5z"/><path d="M16 3v4h4M8 12h8M8 16h5"/></svg> سجل التدقيق</a>
+    <div class="spacer"></div>
+    <a class="nav-item" href="#" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 12H3m6-6-6 6 6 6"/><path d="M11 4h8v16h-8"/></svg> تسجيل الخروج</a>
+    <div class="verse">فإن مع العسر يسرا</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-outline btn-sm" id="navToggle" style="display:none">☰</button>
+      <div><h1>سجل التدقيق</h1><div class="crumb">لوحة إدارة منصة يُسَر</div></div>
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع" title="تبديل الوضع" style="width:38px;height:38px;border:1px solid var(--line);background:var(--white);border-radius:10px;display:grid;place-items:center">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <div class="user">
+        <div class="user-meta"><b id="userName">—</b><span id="userRole">—</span></div>
+        <div class="avatar" id="userAvatar">؟</div>
+      </div>
+    </header>
+    <main class="content">
+<div class="panel">
+  <div class="panel-head"><h2>سجل التدقيق</h2><div class="actions"><span class="sub" style="font-size:.82rem;color:#5F6B66">كل إجراء حسّاس يُسجَّل هنا: من، ماذا، متى، ولماذا</span></div></div>
+  <div class="table-wrap">
+    <table class="data" id="auditTable">
+      <thead><tr><th>الوقت</th><th>المنفّذ</th><th>الإجراء</th><th>الكيان</th><th>السبب</th></tr></thead>
+      <tbody><tr><td colspan="5" class="empty">جارٍ التحميل…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</main>
+  </div>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/layout.js"></script>
+<script src="/js/audit.js"></script>
+</body>
+</html>

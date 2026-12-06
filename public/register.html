@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F6B55">
+  <title>انضم إلينا — يُسَر</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <script>
+    (function () {
+      var t = localStorage.getItem('yosr-theme');
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem('yosr-lang') === 'en' ? 'en' : 'ar';
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="يُسَر">
+      <img class="logo-light" src="/assets/yosr_logo_compact.png" alt="يُسَر">
+      <img class="logo-dark" src="/assets/yosr_logo_compact_white.png" alt="يُسَر">
+    </a>
+    <nav class="site-nav">
+      <a href="/" data-nav="home" data-i18n="nav.home">الرئيسية</a>
+      <a href="/organizations.html" data-nav="orgs" data-i18n="nav.orgs">المؤسسات</a>
+      <a href="/updates.html" data-nav="news" data-i18n="nav.news">الأخبار</a>
+      <a href="/community.html" data-nav="community">المجتمع</a>
+      <a href="/opportunities.html" data-nav="opps" data-i18n="nav.opps">الفرص</a>
+      <a href="/register.html" data-nav="register" data-i18n="nav.register">انضم إلينا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn lang-btn" data-lang-btn>EN</button>
+      <span data-auth-slot style="display:inline-flex;gap:8px"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="auth-wrap" style="align-items:start">
+    <div style="width:min(760px,100%)">
+      <div class="center" style="margin-bottom:22px">
+        <h1 data-i18n="reg.title">انضم إلى يُسَر</h1>
+        <p class="muted" data-i18n="reg.lead">اختر نوع الحساب المناسب لك</p>
+      </div>
+      <div class="tabs" id="regTabs" style="display:flex;margin:0 auto 20px;justify-content:center">
+        <button data-tab="ben" class="active" data-i18n="reg.tabBen">مستفيد</button>
+        <button data-tab="org" data-i18n="reg.tabOrg">مؤسسة</button>
+        <button data-tab="vol" data-i18n="reg.tabVol">متطوع</button>
+      </div>
+
+      <form class="form-card" id="formBen">
+        <div class="alert" id="alertBen"></div>
+        <div class="form-row">
+          <div class="field"><label for="b_name"><span data-i18n="reg.fullName">الاسم الكامل</span> <span class="req">*</span></label><input id="b_name" required></div>
+          <div class="field"><label for="b_birth" data-i18n="reg.birth">تاريخ الميلاد</label><input id="b_birth" type="date"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="b_gender" data-i18n="reg.gender">الجنس</label>
+            <select id="b_gender"><option value="" data-i18n="common.choose">— اختاري —</option><option value="male" data-i18n="reg.male">ذكر</option><option value="female" data-i18n="reg.female">أنثى</option></select></div>
+          <div class="field"><label for="b_gov" data-i18n="common.governorate">المحافظة</label><select id="b_gov"></select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="b_city" data-i18n="common.city">المدينة</label><input id="b_city"></div>
+          <div class="field"><label for="b_phone" data-i18n="common.phone">الهاتف</label><input id="b_phone" dir="ltr"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="b_email" data-i18n="common.email">البريد الإلكتروني</label><input id="b_email" type="email" dir="ltr" required></div>
+          <div class="field"><label for="b_password" data-i18n="common.password">كلمة المرور</label><input id="b_password" type="password" dir="ltr" minlength="8" required><div class="hint">8+</div></div>
+        </div>
+        <div class="field"><label for="b_visibility" data-i18n="reg.visibility">من يرى ملفك؟</label>
+          <select id="b_visibility">
+            <option value="private" data-i18n="reg.visPrivate">أنا فقط (خاص)</option>
+            <option value="organizations" data-i18n="reg.visOrgs">المؤسسات المعتمدة</option>
+            <option value="public" data-i18n="reg.visPublic">الجميع في دليل القدرات</option>
+          </select>
+          <div class="hint" data-i18n="reg.visHint">البيانات الصحية تبقى داخلية دائماً.</div>
+        </div>
+        <div class="field"><label for="b_headline" data-i18n="reg.headline">عنوان مختصر</label><input id="b_headline"></div>
+        <label class="check"><input type="checkbox" id="b_consent"><span data-i18n="reg.consent">أوافق على سياسة الخصوصية وشروط الاستخدام</span></label>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="reg.submitBen">إنشاء حساب المستفيد</button>
+      </form>
+
+      <form class="form-card" id="formOrg" hidden>
+        <div class="alert" id="alertOrg"></div>
+        <div class="form-row">
+          <div class="field"><label for="o_name"><span data-i18n="reg.orgName">اسم المؤسسة</span> <span class="req">*</span></label><input id="o_name" required></div>
+          <div class="field"><label for="o_slug" data-i18n="reg.slug">الرابط المختصر</label><input id="o_slug" dir="ltr" required><div class="hint" data-i18n="reg.slugHint">حروف إنجليزية صغيرة</div></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="o_type" data-i18n="reg.orgType">نوع المؤسسة</label>
+            <select id="o_type">
+              <option value="ngo" data-i18n="orgType.ngo">جمعية أهلية</option>
+              <option value="rehab_center" data-i18n="orgType.rehab_center">مركز تأهيل</option>
+              <option value="school" data-i18n="orgType.school">مركز تعليمي</option>
+              <option value="employer" data-i18n="orgType.employer">صاحب عمل</option>
+              <option value="gov" data-i18n="orgType.gov">جهة حكومية</option>
+            </select></div>
+          <div class="field"><label for="o_license" data-i18n="reg.license">رقم الترخيص</label><input id="o_license"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="o_gov" data-i18n="common.governorate">المحافظة</label><select id="o_gov"></select></div>
+          <div class="field"><label for="o_city" data-i18n="common.city">المدينة</label><input id="o_city"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="o_contact" data-i18n="reg.contactName">اسم المسؤول</label><input id="o_contact" required></div>
+          <div class="field"><label for="o_phone" data-i18n="common.phone">الهاتف</label><input id="o_phone" dir="ltr"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="o_email" data-i18n="common.email">البريد الإلكتروني</label><input id="o_email" type="email" dir="ltr" required></div>
+          <div class="field"><label for="o_password" data-i18n="common.password">كلمة المرور</label><input id="o_password" type="password" dir="ltr" minlength="8" required></div>
+        </div>
+        <div class="field"><label for="o_website" data-i18n="reg.website">الموقع الإلكتروني</label><input id="o_website" dir="ltr"></div>
+        <div class="field"><label for="o_about" data-i18n="reg.about">نبذة</label><textarea id="o_about"></textarea></div>
+        <label class="check"><input type="checkbox" id="o_consent"><span data-i18n="reg.consentOrg">أقر بأن البيانات صحيحة</span></label>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="reg.submitOrg">إرسال طلب الانضمام</button>
+      </form>
+
+      <form class="form-card" id="formVol" hidden>
+        <div class="alert" id="alertVol"></div>
+        <div class="form-row">
+          <div class="field"><label for="v_name"><span data-i18n="reg.fullName">الاسم الكامل</span> <span class="req">*</span></label><input id="v_name" required></div>
+          <div class="field"><label for="v_city" data-i18n="common.city">المدينة</label><input id="v_city"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="v_email" data-i18n="common.email">البريد الإلكتروني</label><input id="v_email" type="email" dir="ltr" required></div>
+          <div class="field"><label for="v_phone" data-i18n="common.phone">الهاتف</label><input id="v_phone" dir="ltr"></div>
+        </div>
+        <div class="field"><label for="v_password" data-i18n="common.password">كلمة المرور</label><input id="v_password" type="password" dir="ltr" minlength="8" required></div>
+        <div class="field"><label for="v_skills" data-i18n="reg.skills">المهارات</label><textarea id="v_skills"></textarea></div>
+        <label class="check"><input type="checkbox" id="v_consent"><span data-i18n="reg.consent">أوافق على سياسة الخصوصية</span></label>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="reg.submitVol">تسجيل كمتطوع</button>
+      </form>
+
+      <p class="auth-switch"><span data-i18n="reg.haveAccount">لديك حساب بالفعل؟</span> <a href="/login.html" data-i18n="reg.loginLink">تسجيل الدخول</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/yosr_lockup_white.png" alt="يُسَر">
+        <p data-i18n="footer.about">منصة تجمع الأشخاص ذوي الإعاقة بالمؤسسات والخدمات والفرص في غزة.</p>
+        <div class="verse" data-i18n="home.verse">فإن مع العسر يسرا</div>
+      </div>
+      <div>
+        <h4 data-i18n="footer.platform">المنصة</h4>
+        <ul>
+          <li><a href="/" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="/organizations.html" data-i18n="nav.orgs">المؤسسات</a></li>
+          <li><a href="/opportunities.html" data-i18n="nav.opps">الفرص</a></li>
+          <li><a href="/register.html" data-i18n="footer.register">التسجيل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.support">الدعم</h4>
+        <ul>
+          <li><a href="/login.html" data-i18n="footer.login">تسجيل الدخول</a></li>
+          <li><a href="/register.html" data-i18n="nav.register">انضم إلينا</a></li>
+          <li><a href="/organizations.html" data-i18n="footer.contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.legal">قانوني</h4>
+        <ul>
+          <li><a href="/#how" data-i18n="footer.privacy">سياسة الخصوصية</a></li>
+          <li><a href="/#how" data-i18n="footer.terms">شروط الاستخدام</a></li>
+          <li><a href="/#how" data-i18n="footer.access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> يُسَر — <span data-i18n="footer.rights">جميع الحقوق محفوظة</span></span>
+      <span data-i18n="home.verse">فإن مع العسر يسرا</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/api.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/common.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/js/register.js"></script>
+</body>
+</html>

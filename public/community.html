@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F6B55">
+  <title>المجتمع — يُسَر</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <script>
+    (function () {
+      var t = localStorage.getItem('yosr-theme');
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem('yosr-lang') === 'en' ? 'en' : 'ar';
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="يُسَر">
+      <img class="logo-light" src="/assets/yosr_logo_compact.png" alt="يُسَر">
+      <img class="logo-dark" src="/assets/yosr_logo_compact_white.png" alt="يُسَر">
+    </a>
+    <nav class="site-nav">
+      <a href="/" data-nav="home" data-i18n="nav.home">الرئيسية</a>
+      <a href="/organizations.html" data-nav="orgs" data-i18n="nav.orgs">المؤسسات</a>
+      <a href="/updates.html" data-nav="news" data-i18n="nav.news">الأخبار</a>
+      <a href="/community.html" data-nav="community">المجتمع</a>
+      <a href="/opportunities.html" data-nav="opps" data-i18n="nav.opps">الفرص</a>
+      <a href="/register.html" data-nav="register" data-i18n="nav.register">انضم إلينا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn lang-btn" data-lang-btn>EN</button>
+      <span data-auth-slot style="display:inline-flex;gap:8px"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-bottom:40px">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>المجتمع</h2><p>شاركي احتياجك أو خبرك: عمل، دعم، أو قصة تفرح — وشوفي احتياجات غيرك.</p></div>
+      </div>
+
+      <div class="composer" id="composer" hidden>
+        <form id="postForm">
+          <div class="composer-row">
+            <div class="avatar sm" id="myAvatar">؟</div>
+            <textarea id="body" rows="3" maxlength="2000" placeholder="شو بتحتاجي؟ أو شو الخبر اللي بدك تشاركيه؟" required></textarea>
+          </div>
+          <div class="composer-grid">
+            <div class="field">
+              <label for="kind">نوع المنشور</label>
+              <select id="kind">
+                <option value="support">طلب دعم</option>
+                <option value="work">أبحث عن عمل</option>
+                <option value="news">خبر / قصة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="title">عنوان مختصر (اختياري)</label>
+              <input id="title" maxlength="120" placeholder="مثال: بحاجة كرسي متحرك مناسب">
+            </div>
+            <div class="field">
+              <label for="gov">المحافظة</label>
+              <select id="gov"><option value="">— اختياري —</option></select>
+            </div>
+            <div class="field">
+              <label for="visibility">مين يشوف المنشور</label>
+              <select id="visibility">
+                <option value="public">الكل</option>
+                <option value="organizations">المؤسسات فقط</option>
+                <option value="private">أنا فقط (مسودة خاصة)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="supportBox">
+            <label>نوع الدعم المطلوب (اختاري أكثر من واحد)</label>
+            <div class="chips" id="supportChips">
+              <label><input type="checkbox" value="financial"> دعم مالي</label>
+              <label><input type="checkbox" value="equipment"> أدوات ومساعدات</label>
+              <label><input type="checkbox" value="medical"> علاج طبي</label>
+              <label><input type="checkbox" value="education"> تعليم وتدريب</label>
+              <label><input type="checkbox" value="transport"> مواصلات</label>
+              <label><input type="checkbox" value="housing"> سكن</label>
+              <label><input type="checkbox" value="employment"> توظيف</label>
+              <label><input type="checkbox" value="companionship"> مرافقة ودعم نفسي</label>
+            </div>
+          </div>
+
+          <div class="composer-foot">
+            <label class="btn btn-outline btn-sm file-btn">
+              <input type="file" id="image" accept="image/jpeg,image/png,image/webp" hidden> إضافة صورة
+            </label>
+            <span class="file-name" id="fileName"></span>
+            <button class="btn btn-primary btn-sm" type="submit" id="publishBtn">نشر</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="guest-cta" id="guestCta" hidden>
+        <b>سجّلي دخولك عشان تنشري احتياجك وتتابعي المجتمع</b>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <a class="btn btn-primary btn-sm" href="/login.html">تسجيل الدخول</a>
+          <a class="btn btn-outline btn-sm" href="/register.html">إنشاء حساب</a>
+        </div>
+      </div>
+
+      <div class="feed-filters">
+        <div class="seg" id="kindSeg">
+          <button type="button" data-kind="" class="active">الكل</button>
+          <button type="button" data-kind="support">طلبات دعم</button>
+          <button type="button" data-kind="work">عمل</button>
+          <button type="button" data-kind="news">أخبار</button>
+        </div>
+        <select id="feedGov" class="btn btn-outline" style="min-width:170px"><option value="">كل المحافظات</option></select>
+      </div>
+
+      <div class="feed" id="feed"><div class="empty-state" data-i18n="common.loading">جارٍ التحميل…</div></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/yosr_lockup_white.png" alt="يُسَر">
+        <p data-i18n="footer.about">منصة تجمع الأشخاص ذوي الإعاقة بالمؤسسات والخدمات والفرص في غزة.</p>
+        <div class="verse" data-i18n="home.verse">فإن مع العسر يسرا</div>
+      </div>
+      <div>
+        <h4 data-i18n="footer.platform">المنصة</h4>
+        <ul>
+          <li><a href="/" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="/organizations.html" data-i18n="nav.orgs">المؤسسات</a></li>
+          <li><a href="/opportunities.html" data-i18n="nav.opps">الفرص</a></li>
+          <li><a href="/register.html" data-i18n="footer.register">التسجيل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.support">الدعم</h4>
+        <ul>
+          <li><a href="/login.html" data-i18n="footer.login">تسجيل الدخول</a></li>
+          <li><a href="/register.html" data-i18n="nav.register">انضم إلينا</a></li>
+          <li><a href="/organizations.html" data-i18n="footer.contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.legal">قانوني</h4>
+        <ul>
+          <li><a href="/#how" data-i18n="footer.privacy">سياسة الخصوصية</a></li>
+          <li><a href="/#how" data-i18n="footer.terms">شروط الاستخدام</a></li>
+          <li><a href="/#how" data-i18n="footer.access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> يُسَر — <span data-i18n="footer.rights">جميع الحقوق محفوظة</span></span>
+      <span data-i18n="home.verse">فإن مع العسر يسرا</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/api.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/common.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/js/community.js"></script>
+</body>
+</html>
